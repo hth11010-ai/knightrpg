@@ -597,7 +597,7 @@
     <section id="dev-panel" class="hidden rounded-xl bg-indigo-950/90 border border-indigo-400/50 px-3 py-2 text-xs shadow">
       <div class="flex items-center justify-between gap-2 mb-1.5">
         <span class="font-bold text-indigo-200">🧪 개발자 테스트 패널 <span class="text-amber-300">(전 층 자유 입장 · 즉시 성장)</span></span>
-        <button id="btn-toggle-dev-controls" class="text-[11px] px-2 py-0.5 rounded bg-indigo-800 hover:bg-indigo-700 text-indigo-100">접기/펼치기</button>
+        <button id="btn-toggle-dev-controls" class="text-[11px] px-2.5 py-0.5 rounded bg-indigo-800 hover:bg-rose-700 text-indigo-100 font-bold transition">접기</button>
       </div>
       <div id="dev-controls-body" class="flex flex-wrap gap-1.5">
         <button data-dev="lv1" class="px-2 py-1 rounded bg-indigo-700 hover:bg-indigo-600 text-white font-semibold">+1층 성장</button>
@@ -3606,9 +3606,16 @@
         refreshTitleBadges();
       });
 
-      // Dev Test controls
+      // Dev Test controls (접기 클릭 시 패널 완전 숨김 & 테스트 모드 종료)
       document.getElementById('btn-toggle-dev-controls').addEventListener('click', () => {
-        document.getElementById('dev-controls-body').classList.toggle('hidden');
+        document.getElementById('dev-panel').classList.add('hidden');
+        GameApp.devModeUnlocked = false;
+        if (GameApp.state && GameApp.state.mode === 'dev') {
+          GameApp.state.mode = 'normal';
+        }
+        refreshTitleBadges();
+        SoundEngine.playSelect();
+        UIManager.toast('⚔️ 개발자 테스트 모드가 종료되었습니다.', 'info');
       });
       document.querySelectorAll('[data-dev]').forEach(btn => {
         btn.addEventListener('click', () => DevTestModule.handleAction(btn.dataset.dev));
